@@ -229,7 +229,7 @@ Deno.serve(async (req) => {
     // caller, owners included. Refuse here, before any capability check,
     // org-membership lookup or auth.admin call, with neutral text. See the
     // private RISK-1064 security handoff for the reason.
-    if (action === 'update_email') {
+    if ((action as string) === 'update_email') {
       return jsonResponse({ error: 'This action is not available.' }, 403, cors);
     }
 
