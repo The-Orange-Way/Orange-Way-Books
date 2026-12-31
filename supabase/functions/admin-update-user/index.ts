@@ -224,6 +224,15 @@ Deno.serve(async (req) => {
     if (!action || !VALID_ACTIONS.includes(action)) {
       return jsonResponse({ error: 'Unknown action' }, 400, cors);
     }
+
+    // RISK-1064 switch-off: the update_email action is disabled for every
+    // caller, owners included. Refuse here, before any capability check,
+    // org-membership lookup or auth.admin call, with neutral text. See the
+    // private RISK-1064 security handoff for the reason.
+    if (action === 'update_email') {
+      return jsonResponse({ error: 'This action is not available.' }, 403, cors);
+    }
+
     const isOrgScoped = ORG_SCOPED_ACTIONS.has(action);
     // target_user_id is required for every action except the Phase 4.4
     // org-scoped ones (which identify their target via role_grant_id
